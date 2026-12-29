@@ -142,4 +142,4 @@ An Arduino UNO can test the boards without a function generator. [`LiFi_Tester.i
 
 Communications Theory and Systems (CIE 337), Zewail City, Fall 2026.
 
-Mohamed Tamer, Omar Ihab and Mazen Adel.
+[Mohamed Tamer](https://github.com/MohamedO6), Omar Ihab and Mazen Adel.

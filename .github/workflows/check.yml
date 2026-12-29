@@ -20,7 +20,7 @@ jobs:
       matrix:
         part: [pcm, am]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: matlab-actions/setup-matlab@v3
         with:
           release: R2025a
@@ -32,8 +32,8 @@ jobs:
     name: Python, independent recalculation
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - run: pip install numpy scipy
@@ -43,8 +43,8 @@ jobs:
     name: JavaScript on the web page
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
       - run: node tests/sim.test.mjs
@@ -53,7 +53,7 @@ jobs:
     name: Arduino sketch
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: arduino/compile-sketches@v1
         with:
           fqbn: arduino:avr:uno

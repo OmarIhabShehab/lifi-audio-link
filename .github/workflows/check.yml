@@ -1,0 +1,61 @@
+# Run both simulations and compare them with the numbers in the reports.
+name: Check results
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["**.md", "docs/**", "reports/**"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  matlab:
+    name: MATLAB, ${{ matrix.part }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [pcm, am]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: matlab-actions/setup-matlab@v3
+        with:
+          release: R2025a
+      - uses: matlab-actions/run-command@v3
+        with:
+          command: addpath('tests'); check_results ${{ matrix.part }}
+
+  python:
+    name: Python, independent recalculation
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy scipy
+      - run: python tests/independent_check.py
+
+  web:
+    name: JavaScript on the web page
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node tests/sim.test.mjs
+
+  arduino:
+    name: Arduino sketch
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: arduino/compile-sketches@v1
+        with:
+          fqbn: arduino:avr:uno
+          sketch-paths: |
+            - arduino/LiFi_Tester
